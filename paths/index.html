@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research Paths — Gabriel Jacob Perin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* Shared styling taken from gabjp.github.io/index.html */
+
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:#111;line-height:1.6;background:#f5f5f5}
+
+/* ===== Shared navigation (identical on homepage and Paths) ===== */
+header {
+  background: #000;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.name {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.name:hover,
+.name:focus-visible {
+  color: #ccc;
+  text-decoration: none;
+}
+nav a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #eaeaea;
+  font-size: 0.95rem;
+}
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+  color: #fff;
+}
+@media (max-width: 790px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  nav a {
+    margin-left: 0;
+  }
+}
+
+
+section{max-width:900px;margin:60px auto;padding:0 20px}h2{margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:6px;font-size:1.25rem}a{color:inherit}a:hover{color:#555}
+
+/* Research paths additions — two restrained research tracks */
+
+.intro{margin-bottom:24px}.subtle{color:#666}.journey{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:25px;align-items:start}
+
+.map{position:relative;height:670px;min-width:0;--science:#638476;--llm:#587ba4}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.map path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.map .common{stroke:#999}.map .science-line{stroke:var(--science)}.map .llm-line{stroke:var(--llm)}
+
+.track-label{position:absolute;top:22%;transform:translate(-50%,-50%);font-size:.83rem;font-weight:600;letter-spacing:.005em;white-space:nowrap;background:#f5f5f5;padding:2px 10px;z-index:3}.science-label{left:25%;color:var(--science)}.llm-label{left:75%;color:var(--llm)}
+
+.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:#f5f5f5;border:1px solid #c7c7c7;border-radius:3px;font:inherit;color:#111;text-align:left;padding:10px 12px;width:196px;box-sizing:border-box;cursor:pointer;transition:border-color .15s,box-shadow .15s;z-index:2}
+
+.node strong{display:block;font-size:.9rem;line-height:1.3;font-weight:600}.node span{display:block;font-size:.75rem;color:#666;margin-top:4px;line-height:1.4}.node[data-track="science"]{border-left:3px solid var(--science)}.node[data-track="llm"]{border-left:3px solid var(--llm)}.node:hover,.node:focus-visible,.node.selected{border-color:#111;box-shadow:0 0 0 1px #111;outline:none}.node[data-key="start"]{width:250px;text-align:center}.node[data-key="control"]{border-left-width:3px}
+
+.stage{position:absolute;left:0;right:0;top:80%;display:flex;align-items:center;gap:10px;z-index:4;font-size:.76rem;color:#555}.stage:before,.stage:after{content:"";border-top:1px solid #aaa;flex:1}.stage span{white-space:nowrap;background:#f5f5f5;padding:0 5px}
+
+.details{position:sticky;top:28px;min-height:220px;border-top:1px solid #ddd;padding-top:14px}.details h3{font-size:1.12rem;margin:0 0 6px}.details p{font-size:.92rem;margin:8px 0 14px}.eyebrow{font-size:.76rem;color:#777;margin-bottom:9px}.paper{border-top:1px solid #ddd;padding:12px 0}.paper-title{font-weight:600;line-height:1.35;font-size:.9rem}.paper-authors{font-size:.81rem;line-height:1.45;margin-top:4px}.paper-meta{color:#666;font-size:.8rem;margin-top:3px}.paper-desc{font-size:.85rem;line-height:1.5;margin:5px 0!important}.paper a{font-size:inherit;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:2px}.paper a:hover{text-decoration-color:#111}.hint{font-size:.84rem;color:#666}.bottom-note{font-size:.86rem;color:#555;margin-top:20px}
+
+@media(max-width:790px){.journey{grid-template-columns:1fr}.map{height:670px;max-width:610px;width:100%;margin:0 auto}.details{position:static}.node{width:clamp(135px,35%,196px)}.node[data-key="start"]{width:min(250px,70%)}.node strong{font-size:.84rem}.node span{font-size:.71rem}.track-label{font-size:.77rem}}
+
+@media(max-width:430px){.map{height:670px}.node{width:43%;padding:8px 8px}.node strong{font-size:.77rem}.node span{font-size:.68rem}.track-label{font-size:.73rem;padding:2px 5px}.stage{font-size:.64rem;gap:4px}.stage span{padding:0 3px}.node{width:44%;padding:7px 6px}.node strong{overflow-wrap:anywhere}}
+
+</style></head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="https://gabjp.github.io/" class="name">Gabriel Jacob Perin</a>
+    <nav aria-label="Primary navigation">
+      <a href="https://gabjp.github.io/#about">About</a>
+      <a href="https://gabjp.github.io/#news">News</a>
+      <a href="https://gabjp.github.io/#publications">Publications</a>
+      <a href="https://gabjp.github.io/#other">Other</a>
+      <a href="https://gabjp.github.io/paths/">Paths</a>
+    </nav>
+  </div>
+</header>
+
+<section><h2>Research Paths</h2><div class="intro"><p>I approached undergraduate research by trying different areas of machine learning to figure out what I liked. Along the way, I realized that <strong>I actually enjoy working on many different things and drawing connections between them</strong>. This map is a record of the research directions I explored, and how they branched into what I work on today.</p><p><a href="https://gabjp.github.io/cv.pdf" target="_blank" rel="noopener noreferrer">Full CV ↗</a></p><p class="hint">Hover over a research area to preview its publications, or click a node to keep its details open.</p></div>
+
+<div class="journey"><div class="map" aria-label="Interactive map of two research directions">
+
+<svg viewBox="0 0 500 670" preserveAspectRatio="none" aria-hidden="true">
+
+  <defs><marker id="llm-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#587ba4" stroke="none"/></marker></defs>
+
+  <path class="common" d="M250 96 V124"/>
+
+  <path class="science-line" d="M250 124 H125 V132 M125 167 V472"/>
+
+  <path class="llm-line" d="M250 124 H375 V132 M375 167 V472"/>
+
+  <path class="llm-line" d="M375 472 V551 Q375 566 350 566 H250 V577" marker-end="url(#llm-arrow)"/>
+
+</svg>
+
+<button class="node" style="--x:50%;--y:12%" data-key="start"><strong>Exploring machine learning</strong><span>Undergraduate research · USP</span></button>
+
+<div class="track-label science-label">ML for Science</div><div class="track-label llm-label">LLMs</div>
+
+<button class="node" style="--x:25%;--y:34%" data-key="astronomy" data-track="science"><strong>Astronomy</strong><span>USP · 2022–2023</span></button>
+
+<button class="node" style="--x:75%;--y:38.5%" data-key="merging" data-track="llm"><strong>Model merging &amp; LLMs</strong><span>UT Austin / USP · 2023</span></button>
+
+<button class="node" style="--x:25%;--y:51%" data-key="retina" data-track="science"><strong>Retinal healthcare</strong><span>USP · 2023–2025</span></button>
+
+<button class="node" style="--x:75%;--y:60%" data-key="safety" data-track="llm"><strong>Safety &amp; alignment</strong><span>UT Austin / USP · 2024–2025</span></button>
+
+<button class="node" style="--x:25%;--y:70%" data-key="materials" data-track="science"><strong>Materials &amp; GDL</strong><span>IBM Research / USP · 2024–2025</span></button>
+
+<div class="stage"><span>Started master's degree · 2026</span></div>
+
+<button class="node selected" style="--x:50%;--y:91%" data-key="control" data-track="llm"><strong>Training-free behavior control</strong><span>USP · 2026–</span></button>
+
+</div><aside class="details" id="details" aria-live="polite"></aside></div>
+
+<p class="bottom-note">These paths group related research directions, not exclusive periods of work. The degree marker indicates the transition from undergraduate to master's studies; some publications appeared after their underlying research was completed.</p></section>
+
+<script>
+
+const data={
+
+ start:{title:'Exploring machine learning',time:'Undergraduate research · USP',desc:'I began undergraduate research by exploring different applications and methods to find out what I enjoyed. I discovered that I genuinely liked working on different kinds of problems, which led to two broad research threads: ML for Science and LLMs.',papers:[]},
+
+ astronomy:{title:'Machine learning for astronomy',time:'Undergraduate research · USP',desc:'I began by applying machine learning to astronomical object classification, combining image information and tabular measurements from the S-PLUS survey.',papers:[['Combinação de Dados Tabulares e Imagens para a Classificação de Objetos Astronômicos','SIBGRAPI-WUW 2023','Explores combining image and tabular information for astronomical object classification.','https://doi.org/10.5753/sibgrapi.est.2023.27472','G. Jacob Perin, L. Nakazono, C. Mendes de Oliveira, N. S. T. Hirata'],['The Fourth S-PLUS Data Release: 12-filter photometry covering 3000 square degrees in the Southern Hemisphere','Astronomy & Astrophysics, 2024','Contributed to the S-PLUS collaboration and its multi-band astronomical data release.','https://doi.org/10.1051/0004-6361/202449725','F. R. Herpich, …, G. Jacob Perin, et al.']]},
+
+ retina:{title:'Machine learning for retinal healthcare',time:'Undergraduate research · USP',desc:'I explored whether meta-learning and few-shot approaches could improve retinal disease classification in limited-data settings.',papers:[['Few-shot Retinal Disease Classification on the Brazilian Multilabel Ophthalmological Dataset','SIBGRAPI 2024','Studies few-shot retinal disease classification using a Brazilian ophthalmological dataset.','https://doi.org/10.1109/SIBGRAPI62404.2024.10716320','G. Jacob Perin, N. S. T. Hirata'],['Meta-Learning based Few-Shot Classification of Retinal Diseases','Journal of the Brazilian Computer Society, 2026','Extends the investigation of meta-learning for retinal disease classification.','https://doi.org/10.5753/jbcs.2026.5898','G. Jacob Perin, D. J. C. Alves, L. M. S. Sousa, E. M. de Elias, N. S. T. Hirata']]},
+
+ merging:{title:'Model merging and large language models',time:'Undergraduate research · UT Austin / USP',desc:'My work with language models began with model merging: combining fine-tuned checkpoints to preserve useful capabilities without retraining from scratch.',papers:[['RankMean: Module-Level Importance Score for Merging Fine-tuned LLM Models','Findings of ACL 2024','Introduces module-level importance scoring for merging fine-tuned language models.','https://aclanthology.org/2024.findings-acl.104/','G. Jacob Perin, X. Chen, S. Liu, B. Kailkhura, Z. Wang, B. Gallagher'] ]},
+
+ safety:{title:'LLM safety and alignment',time:'Undergraduate research · UT Austin / USP',desc:'From model merging, I moved into questions about why alignment is fragile and how to make safety behavior persist after subsequent adaptation.',papers:[['LoX: Low-Rank Extrapolation Robustifies LLM Safety Against Fine-tuning','COLM 2025','Uses low-rank extrapolation to strengthen safety robustness against later fine-tuning.','https://arxiv.org/abs/2506.15606','G. Jacob Perin, R. Chen, X. Chen, N. S. T. Hirata, Z. Wang, J. Hong'],['Extracting and Understanding the Superficial Knowledge in Alignment','NAACL 2025','Investigates aspects of alignment knowledge and behavior in language models.','https://aclanthology.org/2025.naacl-long.168/','R. Chen, G. Jacob Perin, X. Chen, X. Chen, Y. Han, N. S. T. Hirata, J. Hong, B. Kailkhura'],['LAD-VF: LLM-Automatic Differentiation Enables Fine-Tuning-Free Robot Planning from Formal Methods Feedback','ICRA 2026','Explores feedback-guided robot planning with LLMs without fine-tuning.','https://lad-vf.github.io/','Y. Yang, J. Hong, G. Jacob Perin, Z. Fan, L. Yin, Z. Wang, U. Topcu']]},
+
+ materials:{title:'AI for materials and geometric deep learning',time:'Undergraduate research · IBM Research / USP',desc:'I explored symmetry and geometric inductive biases through geometric deep learning and work on machine-learning interatomic potentials for materials science.',papers:[['An Introduction to Geometric Deep Learning on Sets, Graphs, and Grids','Undergraduate thesis, 2025','An expository study of invariance and equivariance in neural architectures.','https://gabjp.github.io/ug-thesis/tese.pdf','Gabriel Jacob Perin'],['Equivariant Interatomic Potentials without Tensor Products','Journal of Chemical Theory and Computation, 2026','Introduces equivariant interatomic potentials without relying on tensor products.','https://arxiv.org/abs/2601.15492','T. Reschützegger, S. Aykent, G. Jacob Perin, B. H. Nunes, F. Cipcigan, R. N. B. Ferreira, M. Steiner, F. L. Thiemann']]},
+
+ control:{title:'Training-free behavioral control',time:"Master's research · USP",desc:'My current direction asks how to turn activation-space signals into persistent, efficient weight-space edits for controlling language-model behavior without additional training.',papers:[['Training-Free Task Vectors for LLM Behavioral Control','NeurIPS 2026','TFTV constructs weight-space behavioral edits from activation-space steering directions, without auxiliary fine-tuning.','https://tftv-llm.github.io/','G. Jacob Perin, L. Boscaini, A. Araujo, N. S. T. Hirata']]}
+
+};
+
+const detail=document.getElementById('details');const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function show(k){const x=data[k];detail.innerHTML=`<div class="eyebrow">${escapeHTML(x.time)}</div><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.desc)}</p>${x.papers.length?`<h3 style="font-size:.95rem;margin-top:23px">Related work</h3>`:""}${x.papers.map(p=>`<div class="paper"><div class="paper-title">${p[3]?`<a href="${escapeHTML(p[3])}" target="_blank" rel="noopener noreferrer">${escapeHTML(p[0])} ↗</a>`:escapeHTML(p[0])}</div><div class="paper-authors">${escapeHTML(p[4]||'')}</div><div class="paper-meta">${escapeHTML(p[1])}</div><p class="paper-desc">${escapeHTML(p[2])}</p></div>`).join('')}`;document.querySelectorAll('.node').forEach(n=>n.classList.toggle('selected',n.dataset.key===k));}
+
+let pinned=null;
+
+const map=document.querySelector('.map');
+
+document.querySelectorAll('.node').forEach(n=>{
+
+n.setAttribute('aria-pressed','false');
+
+n.addEventListener('mouseenter',()=>{if(!pinned)show(n.dataset.key);});
+
+n.addEventListener('focus',()=>{if(!pinned)show(n.dataset.key);});
+
+n.addEventListener('click',()=>{
+
+    pinned=pinned===n.dataset.key?null:n.dataset.key;
+
+    show(pinned||n.dataset.key);
+
+    document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===pinned)));
+
+  });
+
+});
+
+map.addEventListener('mouseleave',()=>{if(!pinned)show('start');});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned){pinned=null;show('start');document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed','false'));}});
+
+show('start');
+
+</script></body></html>

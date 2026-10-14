@@ -1,339 +1,650 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
+
   <title>Gabriel Jacob Perin</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 
+
+
+
   <style>
+
     body {
+
       margin: 0;
+
       font-family:"IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
       color: #111;
+
       line-height: 1.6;
+
       background: #f5f5f5;
+
     }
 
-    /* ===== Header ===== */
-    header {
-    background: #000;
-    }
 
-    .header-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 14px 20px;
+
+    /* ===== Shared navigation (identical on homepage and Paths) ===== */
+header {
+  background: #000;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.name {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.name:hover,
+.name:focus-visible {
+  color: #ccc;
+  text-decoration: none;
+}
+nav a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #eaeaea;
+  font-size: 0.95rem;
+}
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+  color: #fff;
+}
+@media (max-width: 790px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    }
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  nav a {
+    margin-left: 0;
+  }
+}
 
-    .name {
-    font-weight: 600;
-    color: #fff;
-    }
+  /* ===== Sections ===== */
 
-    nav a {
-    margin-left: 16px;
-    text-decoration: none;
-    color: #eaeaea;
-    font-size: 0.95rem;
-    }
-
-    nav a:hover {
-    text-decoration: underline;
-    color: #ffffff;
-    }
-
-
-    /* ===== Sections ===== */
     section {
+
       max-width: 900px;
+
       margin: 60px auto;
+
       padding: 0 20px;
+
     }
+
+
 
     h2 {
+
       margin-bottom: 20px;
+
       border-bottom: 1px solid #ddd;
+
       padding-bottom: 6px;
+
       font-size: 1.25rem;
+
     }
+
+
 
     /* ===== About ===== */
-    .about-grid {
+
+.about-grid {
+
       display: grid;
+
       grid-template-columns: auto 1fr;
+
       column-gap: 18px;
+
       align-items: start;
+
     }
 
-    .about-photo img {
+
+
+.about-photo img {
+
       width: 150px;
+
       border-radius: 4px;
+
       border: 1px solid #ddd;
+
       display: block;
+
     }
 
-    .about-text {
+
+
+.about-text {
+
       margin-left: -4px;
+
     }
 
-    .about-text p {
+
+
+.about-text p {
+
         text-align: justify;
+
         text-justify: inter-word;
+
         hyphens: auto;
+
         margin-top: 0;
+
         margin-bottom: 12px;
+
     }
+
+
 
     /* ===== Icon links ===== */
-    .icon-links {
+
+.icon-links {
+
       margin-top: 8px;
+
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 18px;
+
       justify-content: center;
+
       align-items: center;
+
     }
 
-    .icon-links a {
+
+
+.icon-links a {
+
       display: inline-flex;
+
       align-items: center;
+
       gap: 6px;
+
       text-decoration: none;
+
       color: #333;
+
       font-size: 0.95rem;
+
     }
 
-    .icon-links a:hover {
+
+
+.icon-links a:hover {
+
       text-decoration: underline;
+
     }
 
-    .icon-links svg {
+
+
+.icon-links svg {
+
       width: 18px;
+
       height: 18px;
+
       fill: currentColor;
+
     }
+
+
 
     /* ===== News ===== */
-    .news {
+
+.news {
+
       list-style: none;
+
       padding-left: 0;
+
     }
 
-    .news li {
+
+
+.news li {
+
       margin-bottom: 6px;
+
     }
 
-    .news .date {
+
+
+.news .date {
+
       font-family: monospace;
+
       color: #666;
+
       margin-right: 10px;
+
     }
+
+
 
     /* ===== Publications ===== */
-    .pubs {
+
+.pubs {
+
       list-style: none;
+
       padding-left: 0;
+
     }
 
-    .pubs li {
+
+
+.pubs li {
+
       margin-bottom: 18px;
+
     }
+
+
 
     /* ===== Responsive ===== */
+
     @media (max-width: 700px) {
-      .about-grid {
+
+.about-grid {
+
         grid-template-columns: 1fr;
+
       }
 
-      .about-text {
+
+
+.about-text {
+
         margin-left: 0;
+
       }
+
     }
+
   </style>
+
 </head>
 
+
+
 <body>
+
+
 
 <header>
   <div class="header-inner">
     <a href="https://gabjp.github.io/" class="name">Gabriel Jacob Perin</a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#other">Other</a>
+    <nav aria-label="Primary navigation">
+      <a href="https://gabjp.github.io/#about">About</a>
+      <a href="https://gabjp.github.io/#news">News</a>
+      <a href="https://gabjp.github.io/#publications">Publications</a>
+      <a href="https://gabjp.github.io/#other">Other</a>
+      <a href="https://gabjp.github.io/paths/">Paths</a>
     </nav>
   </div>
 </header>
 
+
+
 <section id="about">
+
   <h2>About Me</h2>
 
+
+
   <div class="about-grid">
+
     <div class="about-photo">
+
       <img src="assets/photo.jpg" alt="Gabriel Jacob Perin">
+
     </div>
 
+
+
     <div class="about-text">
-    <p>
-    I am an MSc student in Computer Science at the University of São Paulo (IME-USP),
-    advised by
-    <a href="https://www.ime.usp.br/~nina/" target="_blank" rel="noopener noreferrer">
-        Prof. Nina S. T. Hirata</a> (IME-USP) and 
-        <a href="https://andrefaraujo.github.io/" target="_blank" rel="noopener noreferrer">
-        Dr. André Araujo</a> (Google DeepMind).
-    I am broadly interested in Large Language Models, Geometric Deep Learning,
-    and AI for Science. My research is funded by FAPESP.
-    </p>
 
     <p>
-    Previously, I was a research intern at IBM Research, working on geometric deep learning
-    for materials science with
-    <a href="https://scholar.google.com/citations?hl=en&user=j81F0a8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">
-        Dr. Mathias Steiner</a>’s team. I was also a research intern at the University of Texas at Austin,
-    hosted by
-    <a href="https://www.vita-group.space/" target="_blank" rel="noopener noreferrer">
-        Prof. Zhangyang “Atlas” Wang (VITA Group)</a>,
-    where I worked closely with
-    <a href="https://jyhong.gitlab.io/" target="_blank" rel="noopener noreferrer">
-        Prof. Junyuan “Jason” Hong</a>
-    on Large Language Models. I received my BSc in Computer Science from IME-USP. 
+
+    I am an MSc student in Computer Science at the University of São Paulo (IME-USP),
+
+    advised by
+
+    <a href="https://www.ime.usp.br/~nina/" target="_blank" rel="noopener noreferrer">
+
+        Prof. Nina S. T. Hirata</a> (IME-USP) and 
+
+        <a href="https://andrefaraujo.github.io/" target="_blank" rel="noopener noreferrer">
+
+        Dr. André Araujo</a> (Google DeepMind).
+
+    I am broadly interested in Large Language Models, Geometric Deep Learning,
+
+    and AI for Science. My research is funded by FAPESP.
+
     </p>
+
+
+
+    <p>
+
+    Previously, I was a research intern at IBM Research, working on geometric deep learning
+
+    for materials science with
+
+    <a href="https://scholar.google.com/citations?hl=en&user=j81F0a8AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">
+
+        Dr. Mathias Steiner</a>’s team. I was also a research intern at the University of Texas at Austin,
+
+    hosted by
+
+    <a href="https://www.vita-group.space/" target="_blank" rel="noopener noreferrer">
+
+        Prof. Zhangyang “Atlas” Wang (VITA Group)</a>,
+
+    where I worked closely with
+
+    <a href="https://jyhong.gitlab.io/" target="_blank" rel="noopener noreferrer">
+
+        Prof. Junyuan “Jason” Hong</a>
+
+    on Large Language Models. I received my BSc in Computer Science from IME-USP. 
+
+    </p>
+
+
+
+
 
 
 
       <div class="icon-links">
 
+
+
         <a href="cv.pdf" title="Curriculum Vitae">
+
           <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5"/></svg>
+
           CV
+
         </a>
+
+
 
         <a href="https://github.com/gabjp" title="GitHub">
+
           <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 1.5-.7 1.9-1.2.1-.7.4-1.2.7-1.4-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 2 1.2 3.3 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1 .8 2v3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+
           GitHub
+
         </a>
+
+
 
         <a href="https://www.linkedin.com/in/gabjp/" title="LinkedIn">
+
           <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0zM7.5 8h4.8v2.2h.1c.7-1.3 2.4-2.7 4.9-2.7 5.2 0 6.2 3.4 6.2 7.9V24h-5v-7.4c0-1.8 0-4.1-2.5-4.1-2.5 0-2.9 2-2.9 4v7.5h-5V8z"/></svg>
+
           LinkedIn
+
         </a>
+
+
 
         <a href="https://scholar.google.com/citations?user=Ihn-OugAAAAJ&hl=pt-BR" title="Google Scholar">
+
           <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3z"/></svg>
+
           Scholar
+
         </a>
+
+
 
         <a href="https://orcid.org/0000-0002-5990-7497" title="ORCID">
+
           <svg viewBox="0 0 24 24"><path d="M7.5 7.5h-2v9h2v-9zm5.4 0H10v9h2.9c3.1 0 5-1.8 5-4.5s-1.9-4.5-5-4.5zm-.2 7H12V9.5h.7c1.9 0 3 1 3 2.5s-1.1 2.5-3 2.5zM19.5 7.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+
           ORCID
+
         </a>
+
+
 
         <a href="http://lattes.cnpq.br/9092097544379796" title="Lattes CV">
+
           <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg>
+
           Lattes
+
         </a>
+
+
 
         <a href="mailto:gabrieljp@usp.br" title="Email">
+
           <svg viewBox="0 0 24 24"><path d="M2 4h20v16H2V4zm10 7L3.5 6h17L12 11z"/></svg>
+
           Email
+
         </a>
 
+
+
       </div>
+
     </div>
+
   </div>
+
 </section>
+
+
 
 <section id="news">
+
   <h2>News</h2>
+
   <ul class="news">
+
     <li><span class="date">2026-09</span> TFTV preprint is out.</li>
+
     <li><span class="date">2026-04</span> Received an IME-USP graduation honorable mention for distinguished performance in the 2025 class.</li>
+
     <li><span class="date">2025-03</span> Awarded a FAPESP Master's fellowship.</li>
+
     <li><span class="date">2026-02</span> FSL-Retina accepted to Journal of the Brazilian Computer Society (JBCS).</li>
+
     <li><span class="date">2026-01</span> LAD-VF accepted at ICRA 2026.</li>
+
     <li><span class="date">2026-01</span> Geodite preprint is out.</li>
+
     <li><span class="date">2026-01</span> Started my MSc in Computer Science at the University of São Paulo (IME-USP).</li>
+
   </ul>
+
 </section>
+
+
 
 <section id="publications">
+
   <h2>Selected Publications and Preprints</h2>
+
   Full publication list available in CV.
+
   <ul class="pubs">
+
     <li>
+
       <strong>Training-Free Task Vectors for LLM Behavioral Control.</strong><br>
+
       <strong>Gabriel Jacob Perin</strong>, L. Boscaini, A. Araujo, N. S. T. Hirata.<br>
+
       Preprint 2026
+
       <a href="https://arxiv.org/abs/2609.09054" target="_blank" rel="noopener noreferrer">[Paper]</a>
+
       <a href="https://github.com/gabjp/training-free-task-vectors" target="_blank" rel="noopener noreferrer">[Code]</a>
+
       <a href="https://tftv-llm.github.io/" target="_blank" rel="noopener noreferrer">[Website]</a>
+
       <a href="https://colab.research.google.com/drive/1pc0OizU0zsUcZbbYlG25OoKnb608rIy2?usp=sharing" target="_blank" rel="noopener noreferrer">[Demo]</a>
+
     </li>
 
+
+
     <li>
+
       <strong>Equivariant Interatomic Potentials without Tensor Products.</strong><br>
+
       T. Reschützegger, S. Aykent, <strong>Gabriel Jacob Perin</strong>, B. H. Nunes, F. Cipcigan, R. N. B. Ferreira, M. Steiner, F. L. Thiemann.<br>
+
       Preprint 2026
+
       <a href="https://arxiv.org/abs/2601.15492" target="_blank" rel="noopener noreferrer">[Paper]</a> 
+
       <a href="https://github.com/IBM/materials/tree/main/models/pos_egnn/mlip" target="_blank" rel="noopener noreferrer">[Code]</a>
+
       <a href="https://huggingface.co/ibm-research/materials.geodite" target="_blank" rel="noopener noreferrer">[Model]</a>
+
     </li>
-    
+
     <li>
+
       <strong>LAD-VF: LLM-Automatic Differentiation Enables Fine-Tuning-Free Robot Planning from Formal Methods Feedback.</strong><br>
+
       Y. Yang, J. Hong, <strong>Gabriel Jacob Perin</strong>, Z. Fan, L. Yin, Z. Wang, U. Topcu.<br>
+
       ICRA 2026
+
       <a href="https://arxiv.org/abs/2509.18384" target="_blank" rel="noopener noreferrer">[Paper]</a>
+
       <a href="https://github.com/gabjp/adalflow_safety" target="_blank" rel="noopener noreferrer">[Code]</a>
+
       <a href="https://lad-vf.github.io/" target="_blank" rel="noopener noreferrer">[Website]</a>
+
     </li>
 
+
+
     <li>
+
       <strong>LoX: Low-Rank Extrapolation Robustifies LLM Safety Against Fine-tuning.</strong><br>
+
       <strong>Gabriel Jacob Perin</strong>, R. Chen, X. Chen, N. S. T. Hirata, Z. Wang, J. Hong.<br>
+
       COLM 2025
+
       <a href="https://arxiv.org/abs/2506.15606" target="_blank" rel="noopener noreferrer">[Paper]</a> 
+
       <a href="https://github.com/VITA-Group/LoX" target="_blank" rel="noopener noreferrer">[Code]</a>
+
     </li>
 
+
+
     <li>
+
       <strong>Extracting and Understanding the Superficial Knowledge in Alignment.</strong><br>
+
       R. Chen, <strong>Gabriel Jacob Perin</strong>, X. Chen, X. Chen, Y. Han, N. S. T. Hirata, J. Hong, B. Kailkhura.<br>
+
       NAACL 2025
+
       <a href="https://aclanthology.org/2025.naacl-long.168/" target="_blank" rel="noopener noreferrer">[Paper]</a> 
+
       <a href="https://github.com/VITA-Group/Superficial_Alignment" target="_blank" rel="noopener noreferrer">[Code]</a>
+
     </li>
 
+
+
     <li>
+
       <strong>RankMean: Module-Level Importance Score for Merging Fine-tuned LLM Models.</strong><br>
+
       <strong>Gabriel Jacob Perin</strong>, X. Chen, S. Liu, B. Kailkhura, Z. Wang, B. Gallagher.<br>
+
       ACL 2024 (Findings)
+
       <a href="https://aclanthology.org/2024.findings-acl.104/" target="_blank" rel="noopener noreferrer">[Paper]</a> 
+
       <a href="https://github.com/VITA-Group/RankMean" target="_blank" rel="noopener noreferrer">[Code]</a>
+
     </li>
+
+
+
 
 
   </ul>
+
 </section>
+
+
+
 
 
 <section id="other">
+
   <h2>Other</h2>
+
   <ul>
+
     <li><a href="https://gabjp.github.io/ug-thesis/" target="_blank" rel="noopener noreferrer">Undergraduate Thesis</a>.</li>
+
     <li><a href="https://gabjp.github.io/mac5856/" target="_blank" rel="noopener noreferrer">MAC5856 Blog Posts</a>.</li>
+
     <li>Languages: Portuguese (native), English (fluent), Spanish (basic).</li>
+
   </ul>
+
 </section>
 
+
+
 </body>
+
 </html>
